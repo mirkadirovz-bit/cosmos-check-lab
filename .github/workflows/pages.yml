@@ -1,0 +1,60 @@
+name: Publish site and smoke test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Write published commit version
+        run: echo "$GITHUB_SHA" > public/version.txt
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for published site
+        run: sleep 10
+      - name: Check response and control phrase
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 "$SITE_URL" -o page.html
+          grep -q "Космос" page.html
+      - name: Check published version
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 "${SITE_URL}version.txt" -o version.txt
+          grep -q "$EXPECTED_SHA" version.txt
+
+
