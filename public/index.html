@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081225">
+  <title>Космос рядом — лаборатория обновлений</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">✦</span> ОРБИТА / LAB</a><nav><a href="#missions">Миссии</a><a href="#version">Версия</a></nav></header>
+  <main id="top">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> УЧЕБНАЯ СТАНЦИЯ · СВЯЗЬ УСТАНОВЛЕНА</p><h1>Космос<br><em>рядом.</em></h1><p class="lead">Небольшая экспедиция по Солнечной системе. Изучайте планеты и одновременно наблюдайте, как изменения доходят от коммита до опубликованной страницы.</p><a class="primary" href="#missions">Начать экспедицию <span>↗</span></a></div><div class="orbit-art" aria-label="Стилизованная планета Сатурн"><div class="stars"></div><div class="ring ring-back"></div><div class="planet"><span></span></div><div class="ring ring-front"></div><div class="orbit-label">SATURN<br><small>6-я планета</small></div></div><div class="hero-foot"><span>01 / НОВАЯ ЭКСПЕДИЦИЯ</span><span>СОЛНЕЧНАЯ СИСТЕМА · 8 ПЛАНЕТ</span></div></section>
+    <section id="missions" class="missions"><div class="section-heading"><div><p class="eyebrow">КАРТА НАБЛЮДЕНИЙ</p><h2>Выберите<br><em>направление.</em></h2></div><p class="section-note">Три контрольные точки показывают учебные изменения. Каждая версия попадает на сайт через GitHub Actions.</p></div><div class="cards"><article class="planet-card mercury"><div class="card-meta"><span>01 / КАМЕНИСТАЯ</span><span>☿</span></div><div class="mini-planet"></div><h3>Меркурий</h3><p>Ближайший к Солнцу мир. Год здесь длится всего 88 земных дней.</p><div class="card-bottom"><span>57,9 млн км</span><span>↗</span></div></article><article class="planet-card earth"><div class="card-meta"><span>02 / НАША ДОМ</span><span>⊕</span></div><div class="mini-planet"></div><h3>Земля</h3><p>Единственная известная планета с жидкой водой на поверхности.</p><div class="card-bottom"><span>149,6 млн км</span><span>↗</span></div></article><article class="planet-card mars"><div class="card-meta"><span>03 / КРАСНАЯ</span><span>♂</span></div><div class="mini-planet"></div><h3>Марс</h3><p>Роботы исследуют древние долины и ищут следы водного прошлого.</p><div class="card-bottom"><span>227,9 млн км</span><span>↗</span></div></article></div></section>
+    <section id="version" class="version"><div><p class="eyebrow">ПРОВЕРКА ПУБЛИКАЦИИ</p><h2>Версия подтверждена?</h2><p>Полный SHA коммита записывается workflow после каждого push. Сравните его с SHA запуска в GitHub Actions.</p></div><div class="version-box"><span class="version-label">PUBLISHED COMMIT</span><code id="commit-version">ЗАГРУЗКА…</code><span id="version-status" class="version-status">Читаем version.txt</span></div></section>
+  </main>
+  <footer><span>ОРБИТА / LAB · ПРАКТИЧЕСКАЯ РАБОТА 3.1.74</span><span>СОЗДАНО ДЛЯ ИЗУЧЕНИЯ CI/CD <span class="footer-star">✦</span></span></footer>
+</body></html>
